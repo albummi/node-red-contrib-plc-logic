@@ -1,0 +1,26 @@
+{
+  "logo-and": {
+    "label": {
+      "name": "Name",
+      "inputsCount": "Number of inputs",
+      "emitOnChange": "Send only on state change",
+      "inputTopics": "Input topics (msg.topic)",
+      "negate": "Invert",
+      "node": "AND"
+    },
+    "placeholder": {
+      "topic": "e.g. Input1"
+    },
+    "tips": {
+      "description": "Each input is addressed using its configured msg.topic. The input state follows the Boolean value of msg.payload."
+    },
+    "help": {
+      "intro": "PLC-style AND logic gate with configurable inputs and individual input inversion.",
+      "count": "Number of inputs: 2–8",
+      "address": "Each input is addressed using its configured msg.topic.",
+      "value": "msg.payload is converted to a Boolean value.",
+      "invert": "Each input can be inverted individually.",
+      "reset": "msg.reset = true resets all inputs to false."
+    }
+  }
+}
