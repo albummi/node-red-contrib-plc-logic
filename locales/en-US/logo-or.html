@@ -1,0 +1,44 @@
+<script type="text/html" data-help-name="logo-or">
+    <p>PLC-style OR logic gate with configurable inputs and individual input inversion.</p>
+
+    <h3>Function</h3>
+    <p>The output is true when at least one effective input is true.</p>
+
+    <h3>Configuration</h3>
+    <ul>
+        <li><b>Name:</b> Optional node name.</li>
+        <li><b>Number of inputs:</b> 2–8.</li>
+        <li><b>Input topics:</b> Individual msg.topic for each input.</li>
+        <li><b>Invert:</b> Inverts the selected input.</li>
+        <li><b>Send only on state change:</b> Sends a message only when the output changes.</li>
+    </ul>
+
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>topic <span class="property-type">string</span></dt>
+        <dd>Topic of the configured input.</dd>
+        <dt>payload <span class="property-type">boolean</span></dt>
+        <dd>Logical input state.</dd>
+        <dt class="optional">reset <span class="property-type">boolean</span></dt>
+        <dd>Resets all stored input states to false.</dd>
+    </dl>
+
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">boolean</span></dt>
+        <dd>Result of the OR operation.</dd>
+    </dl>
+
+    <h3>Truth table</h3>
+    <p>Without input inversion:</p>
+    <table>
+        <tr><th>IN 1</th><th>IN 2</th><th>OUT</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td></tr>
+    </table>
+
+    <h3>Example</h3>
+    <pre>{"topic":"Input1","payload":true}</pre>
+</script>
