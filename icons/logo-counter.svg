@@ -1,0 +1,10 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="9" y="8" width="46" height="48" rx="4" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M9 22H55" stroke="#FFCC00" stroke-width="3"/>
+  <text x="32" y="18" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="10" font-weight="bold" text-anchor="middle">COUNT</text>
+  <text x="32" y="44" fill="#FFCC00" font-family="Arial,sans-serif" font-size="19" font-weight="bold" text-anchor="middle">123</text>
+  <g stroke="#FFFFFF" stroke-width="2.5">
+    <path d="M3 31H9 M3 44H9 M55 31H61"/>
+  </g>
+</svg>
