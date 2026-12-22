@@ -1,28 +1,32 @@
+
 name: Publish Node-RED Node
 
 on:
   push:
     tags:
-      - 'v*.*.*'  # Reagiert auf Tags wie v1.0.0
+      - 'v*.*.*'
+
+permissions:
+  contents: read
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '20'      # Node-Version
+          node-version: '22'
           registry-url: 'https://registry.npmjs.org/'
-
-      - name: Authenticate to npm
-        run: npm config set //registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}
 
       - name: Install dependencies
         run: npm install
 
       - name: Publish package
         run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
