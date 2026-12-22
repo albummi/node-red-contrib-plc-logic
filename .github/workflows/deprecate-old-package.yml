@@ -1,0 +1,25 @@
+
+name: Deprecate Old npm Package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deprecate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org/'
+
+      - name: Deprecate old package
+        run: |
+          npm deprecate node-red-contrib-logo-logic@'*' "This package has been renamed to node-red-contrib-plc-logic. The new package is the official successor and is actively maintained. Please install the new package: https://www.npmjs.com/package/node-red-contrib-plc-logic. All future development and updates will take place under the new package name. Thank you for using the original package!"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
