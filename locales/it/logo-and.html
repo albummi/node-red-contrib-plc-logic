@@ -1,0 +1,45 @@
+<script type="text/html" data-help-name="logo-and">
+    <p>Porta logica AND in stile PLC con ingressi configurabili e inversione individuale degli ingressi.</p>
+
+    <h3>Funzionamento</h3>
+    <p>L'uscita è true solo quando tutti gli ingressi sono true.</p>
+
+    <h3>Configurazione</h3>
+    <ul>
+        <li><b>Nome:</b> Nome opzionale del nodo.</li>
+        <li><b>Numero di ingressi:</b> 2–8.</li>
+        <li><b>Topic di ingresso:</b> Ogni ingresso viene indirizzato tramite il proprio msg.topic configurato.</li>
+        <li><b>Inverti:</b> Ogni ingresso può essere invertito individualmente.</li>
+        <li><b>Invia solo quando cambia lo stato:</b> Invia un messaggio solo quando cambia lo stato dell'uscita.</li>
+    </ul>
+
+    <h3>Ingressi</h3>
+    <dl class="message-properties">
+        <dt>topic <span class="property-type">string</span></dt>
+        <dd>Topic dell'ingresso configurato.</dd>
+
+        <dt>payload <span class="property-type">boolean</span></dt>
+        <dd>Stato logico dell'ingresso.</dd>
+
+        <dt class="optional">reset <span class="property-type">boolean</span></dt>
+        <dd>Reimposta tutti gli ingressi su false quando è true.</dd>
+    </dl>
+
+    <h3>Uscite</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">boolean</span></dt>
+        <dd>Risultato dell'operazione AND.</dd>
+    </dl>
+
+    <h3>Tabella di verità</h3>
+    <table>
+        <tr><th>IN 1</th><th>IN 2</th><th>OUT</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td></tr>
+    </table>
+
+    <h3>Esempio</h3>
+    <pre>{"topic":"Ingresso1","payload":true}</pre>
+</script>
