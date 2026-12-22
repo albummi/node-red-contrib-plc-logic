@@ -1,0 +1,45 @@
+<script type="text/html" data-help-name="logo-and">
+    <p>Puerta lógica AND de estilo PLC con entradas configurables e inversión individual de entradas.</p>
+
+    <h3>Funcionamiento</h3>
+    <p>La salida es true únicamente cuando todas las entradas son true.</p>
+
+    <h3>Configuración</h3>
+    <ul>
+        <li><b>Nombre:</b> Nombre opcional del nodo.</li>
+        <li><b>Número de entradas:</b> 2–8.</li>
+        <li><b>Topics de entrada:</b> Cada entrada se direcciona mediante su msg.topic configurado.</li>
+        <li><b>Invertir:</b> Cada entrada se puede invertir individualmente.</li>
+        <li><b>Enviar solo cuando cambie el estado:</b> Envía un mensaje únicamente cuando cambia el estado de la salida.</li>
+    </ul>
+
+    <h3>Entradas</h3>
+    <dl class="message-properties">
+        <dt>topic <span class="property-type">string</span></dt>
+        <dd>Topic de la entrada configurada.</dd>
+
+        <dt>payload <span class="property-type">boolean</span></dt>
+        <dd>Estado lógico de la entrada.</dd>
+
+        <dt class="optional">reset <span class="property-type">boolean</span></dt>
+        <dd>Restablece todas las entradas a false cuando es true.</dd>
+    </dl>
+
+    <h3>Salidas</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">boolean</span></dt>
+        <dd>Resultado de la operación AND.</dd>
+    </dl>
+
+    <h3>Tabla de verdad</h3>
+    <table>
+        <tr><th>IN 1</th><th>IN 2</th><th>OUT</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td></tr>
+    </table>
+
+    <h3>Ejemplo</h3>
+    <pre>{"topic":"Entrada1","payload":true}</pre>
+</script>
