@@ -1,0 +1,26 @@
+{
+  "logo-or": {
+    "label": {
+      "name": "Name",
+      "inputsCount": "Anzahl Eingänge",
+      "emitOnChange": "Nur bei Zustandsänderung senden",
+      "inputTopics": "Eingangs-Topics (msg.topic)",
+      "negate": "Negieren",
+      "node": "OR"
+    },
+    "placeholder": {
+      "topic": "z. B. Eingang1"
+    },
+    "tips": {
+      "description": "Jeder Eingang wird über sein konfiguriertes msg.topic adressiert. Der Ausgang ist true, wenn mindestens ein wirksamer Eingang true ist."
+    },
+    "help": {
+      "intro": "SPS-ODER-Logikbaustein mit konfigurierbaren Eingängen und individueller Eingangsnegierung.",
+      "count": "Anzahl Eingänge: 2–8",
+      "address": "Jeder Eingang wird über sein konfiguriertes msg.topic adressiert.",
+      "value": "msg.payload wird in einen Boolean-Wert umgewandelt.",
+      "invert": "Jeder Eingang kann individuell negiert werden.",
+      "reset": "msg.reset = true setzt alle gespeicherten Eingänge auf false zurück."
+    }
+  }
+}
