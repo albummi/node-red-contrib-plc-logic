@@ -1,0 +1,10 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="9" y="10" width="46" height="44" rx="4" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M9 23H55" stroke="#FFCC00" stroke-width="3"/>
+  <text x="32" y="19" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle">TP</text>
+  <path d="M16 43H23V31H38V43H48" fill="none" stroke="#FFCC00" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke="#FFFFFF" stroke-width="2.5">
+    <path d="M3 32H9 M55 32H61"/>
+  </g>
+</svg>
