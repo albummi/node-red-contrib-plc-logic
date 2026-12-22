@@ -1,0 +1,26 @@
+{
+  "logo-nand": {
+    "label": {
+      "name": "Name",
+      "inputsCount": "Number of inputs",
+      "emitOnChange": "Send only on state change",
+      "inputTopics": "Input topics (msg.topic)",
+      "negate": "Invert",
+      "node": "NAND"
+    },
+    "placeholder": {
+      "topic": "e.g. Input1"
+    },
+    "tips": {
+      "description": "Each input is addressed using its configured msg.topic. The NAND output is false only when all effective inputs are true."
+    },
+    "help": {
+      "intro": "PLC-style NAND logic gate with configurable inputs and individual input inversion.",
+      "count": "Number of inputs: 2–8",
+      "address": "Each input is addressed using its configured msg.topic.",
+      "value": "msg.payload is converted to a Boolean value.",
+      "invert": "Each input can be inverted individually.",
+      "reset": "msg.reset = true resets all stored inputs to false."
+    }
+  }
+}
