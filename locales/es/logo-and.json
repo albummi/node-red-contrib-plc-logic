@@ -1,0 +1,26 @@
+{
+  "logo-and": {
+    "label": {
+      "name": "Nombre",
+      "inputsCount": "Número de entradas",
+      "emitOnChange": "Enviar solo cuando cambie el estado",
+      "inputTopics": "Topics de entrada (msg.topic)",
+      "negate": "Invertir",
+      "node": "AND"
+    },
+    "placeholder": {
+      "topic": "p. ej. Entrada1"
+    },
+    "tips": {
+      "description": "Cada entrada se direcciona mediante su msg.topic configurado. El estado de la entrada sigue el valor booleano de msg.payload."
+    },
+    "help": {
+      "intro": "Puerta lógica AND de estilo PLC con entradas configurables e inversión individual de entradas.",
+      "count": "Número de entradas: 2–8",
+      "address": "Cada entrada se direcciona mediante su msg.topic configurado.",
+      "value": "msg.payload se convierte en un valor booleano.",
+      "invert": "Cada entrada se puede invertir individualmente.",
+      "reset": "msg.reset = true restablece todas las entradas a false."
+    }
+  }
+}
