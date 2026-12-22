@@ -55,6 +55,9 @@ Whether you are building a home automation system, an industrial prototype or a 
 | Clock Generator | Periodic signals and pulse generation |
 | PLC-inspired Design | Consistent graphical function blocks |
 
+<p align="center">
+  <img src="screenshots/plc-logic-overview.png" alt="Node-RED PLC Logic Overview" width="100%">
+</p>
 ---
 
 ## 🧩 Function Blocks
