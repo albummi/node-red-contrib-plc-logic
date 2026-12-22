@@ -1,0 +1,23 @@
+<script type="text/x-red" data-template-name="logo-clock">
+  <div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name" placeholder="LOGO Clock"></div>
+  <div class="form-row"><label for="node-input-startTopic">Start-Topic</label><input type="text" id="node-input-startTopic" placeholder="START"></div>
+  <div class="form-row"><label for="node-input-stopTopic">Stop-Topic</label><input type="text" id="node-input-stopTopic" placeholder="STOP"></div>
+  <div class="form-row"><label for="node-input-intervalMs">Gesamtperiode (ms)</label><input type="number" id="node-input-intervalMs" min="2" step="1"></div>
+  <div class="form-row"><label for="node-input-dutyCycle">Einschaltdauer (%)</label><input type="number" id="node-input-dutyCycle" min="1" max="99" step="1"></div>
+  <div class="form-row"><label for="node-input-startOnDeploy">Beim Deploy automatisch starten</label><input type="checkbox" id="node-input-startOnDeploy"></div>
+  <div class="form-tips">Start/Stop über <code>msg.topic</code> und <code>msg.payload = true</code>. Der Ausgang wechselt automatisch zwischen TRUE und FALSE.</div>
+</script>
+<script type="text/x-red" data-help-name="logo-clock"><p>Periodischer Taktgeber mit einstellbarer Gesamtperiode und Einschaltdauer. Start und Stop werden über getrennte Topics ausgelöst.</p></script>
+<script type="text/javascript">
+(function() {
+  RED.nodes.registerType("logo-clock", {
+    category: "Logo", color: "#FFCC00", icon: "font-awesome/fa-clock-o",
+    defaults: {
+      name: { value: "" }, startTopic: { value: "START", required: true },
+      stopTopic: { value: "STOP", required: true }, intervalMs: { value: 1000, required: true },
+      dutyCycle: { value: 50, required: true }, startOnDeploy: { value: false }
+    },
+    inputs: 1, outputs: 1, label: function() { return this.name || "LOGO Clock"; }
+  });
+})();
+</script>

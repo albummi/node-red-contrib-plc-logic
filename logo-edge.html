@@ -1,0 +1,23 @@
+<script type="text/x-red" data-template-name="logo-edge">
+  <div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name" placeholder="LOGO Edge"></div>
+  <div class="form-row"><label for="node-input-inputTopic">Eingangs-Topic</label><input type="text" id="node-input-inputTopic" placeholder="IN"></div>
+  <div class="form-row"><label for="node-input-mode">Flankentyp</label>
+    <select id="node-input-mode">
+      <option value="rising">Positive Flanke (0 → 1)</option>
+      <option value="falling">Negative Flanke (1 → 0)</option>
+      <option value="both">Beide Flanken</option>
+    </select>
+  </div>
+  <div class="form-row"><label for="node-input-pulseMs">Impulsdauer (ms)</label><input type="number" id="node-input-pulseMs" min="1" step="1"></div>
+  <div class="form-tips">Bei erkannter Flanke wird ein TRUE-Impuls ausgegeben, danach automatisch FALSE.</div>
+</script>
+<script type="text/x-red" data-help-name="logo-edge"><p>Erkennt positive, negative oder beide Flanken eines Boolean-Eingangs.</p></script>
+<script type="text/javascript">
+(function() {
+  RED.nodes.registerType("logo-edge", {
+    category: "Logo", color: "#FFCC00", icon: "font-awesome/fa-level-up",
+    defaults: { name: { value: "" }, inputTopic: { value: "IN", required: true }, mode: { value: "rising" }, pulseMs: { value: 100, required: true } },
+    inputs: 1, outputs: 1, label: function() { return this.name || "LOGO Edge"; }
+  });
+})();
+</script>

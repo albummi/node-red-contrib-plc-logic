@@ -1,0 +1,34 @@
+<script type="text/x-red" data-template-name="logo-counter">
+  <div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name" placeholder="LOGO Counter"></div>
+  <div class="form-row"><label for="node-input-mode">Zählmodus</label>
+    <select id="node-input-mode">
+      <option value="ctu">CTU – Aufwärtszähler</option>
+      <option value="ctd">CTD – Abwärtszähler</option>
+      <option value="ctud">CTUD – Auf-/Abwärtszähler</option>
+    </select>
+  </div>
+  <div class="form-row"><label for="node-input-upTopic">Aufwärts-Topic</label><input type="text" id="node-input-upTopic" placeholder="CU"></div>
+  <div class="form-row"><label for="node-input-downTopic">Abwärts-Topic</label><input type="text" id="node-input-downTopic" placeholder="CD"></div>
+  <div class="form-row"><label for="node-input-resetTopic">Reset-Topic</label><input type="text" id="node-input-resetTopic" placeholder="R"></div>
+  <div class="form-row"><label for="node-input-preset">Grenzwert / Startwert</label><input type="number" id="node-input-preset" min="0" step="1"></div>
+  <div class="form-row"><label for="node-input-emitOnChange">Nur bei Zustandsänderung senden</label><input type="checkbox" id="node-input-emitOnChange" checked></div>
+  <div class="form-tips">Gezählt wird auf der positiven Flanke (FALSE → TRUE). Ausgang: <code>msg.payload</code> Boolean, aktueller Zählerstand zusätzlich in <code>msg.count</code>.</div>
+</script>
+<script type="text/x-red" data-help-name="logo-counter">
+  <p>Aufwärts-, Abwärts- oder kombinierter Zähler. Jede positive Flanke am Zähleingang zählt genau einmal. Reset setzt CTU/CTUD auf 0 und CTD auf den Startwert zurück.</p>
+</script>
+<script type="text/javascript">
+(function() {
+  RED.nodes.registerType("logo-counter", {
+    category: "Logo", color: "#FFCC00", icon: "font-awesome/fa-sort-numeric-asc",
+    defaults: {
+      name: { value: "" }, mode: { value: "ctu" },
+      upTopic: { value: "CU" }, downTopic: { value: "CD" },
+      resetTopic: { value: "R" }, preset: { value: 10, required: true },
+      emitOnChange: { value: true }
+    },
+    inputs: 1, outputs: 1,
+    label: function() { return this.name || "LOGO Counter"; }
+  });
+})();
+</script>
