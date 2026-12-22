@@ -1,0 +1,26 @@
+{
+  "logo-and": {
+    "label": {
+      "name": "Nome",
+      "inputsCount": "Numero di ingressi",
+      "emitOnChange": "Invia solo quando cambia lo stato",
+      "inputTopics": "Topic di ingresso (msg.topic)",
+      "negate": "Inverti",
+      "node": "AND"
+    },
+    "placeholder": {
+      "topic": "es. Ingresso1"
+    },
+    "tips": {
+      "description": "Ogni ingresso viene indirizzato tramite il proprio msg.topic configurato. Lo stato dell'ingresso segue il valore booleano di msg.payload."
+    },
+    "help": {
+      "intro": "Porta logica AND in stile PLC con ingressi configurabili e inversione individuale degli ingressi.",
+      "count": "Numero di ingressi: 2–8",
+      "address": "Ogni ingresso viene indirizzato tramite il proprio msg.topic configurato.",
+      "value": "msg.payload viene convertito in un valore booleano.",
+      "invert": "Ogni ingresso può essere invertito individualmente.",
+      "reset": "msg.reset = true reimposta tutti gli ingressi su false."
+    }
+  }
+}
