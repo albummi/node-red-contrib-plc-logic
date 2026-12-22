@@ -1,0 +1,44 @@
+<script type="text/html" data-help-name="logo-or">
+    <p>SPS-ODER-Logikbaustein mit konfigurierbaren Eingängen und individueller Eingangsnegierung.</p>
+
+    <h3>Funktion</h3>
+    <p>Der Ausgang ist true, wenn mindestens ein wirksamer Eingang true ist.</p>
+
+    <h3>Konfiguration</h3>
+    <ul>
+        <li><b>Name:</b> Optionaler Name des Nodes.</li>
+        <li><b>Anzahl Eingänge:</b> 2–8.</li>
+        <li><b>Eingangs-Topics:</b> Individuelles msg.topic für jeden Eingang.</li>
+        <li><b>Negieren:</b> Invertiert den ausgewählten Eingang.</li>
+        <li><b>Nur bei Zustandsänderung senden:</b> Sendet nur bei einer Änderung des Ausgangszustands.</li>
+    </ul>
+
+    <h3>Eingänge</h3>
+    <dl class="message-properties">
+        <dt>topic <span class="property-type">string</span></dt>
+        <dd>Topic des konfigurierten Eingangs.</dd>
+        <dt>payload <span class="property-type">boolean</span></dt>
+        <dd>Logischer Eingangszustand.</dd>
+        <dt class="optional">reset <span class="property-type">boolean</span></dt>
+        <dd>Setzt alle gespeicherten Eingangszustände auf false zurück.</dd>
+    </dl>
+
+    <h3>Ausgänge</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">boolean</span></dt>
+        <dd>Ergebnis der ODER-Verknüpfung.</dd>
+    </dl>
+
+    <h3>Wahrheitstabelle</h3>
+    <p>Ohne Eingangsnegierung:</p>
+    <table>
+        <tr><th>IN 1</th><th>IN 2</th><th>OUT</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td></tr>
+    </table>
+
+    <h3>Beispiel</h3>
+    <pre>{"topic":"Eingang1","payload":true}</pre>
+</script>
