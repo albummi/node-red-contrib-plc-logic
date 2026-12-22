@@ -1,86 +1,167 @@
+
 <script type="text/x-red" data-template-name="logo-xor">
-  <div class="form-row">
-    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
-    <input type="text" id="node-input-name" placeholder="LOGO XOR">
-  </div>
+    <div class="form-row">
+        <label for="node-input-name">
+            <i class="fa fa-tag"></i>
+            <span data-i18n="logo-xor.label.name"></span>
+        </label>
+        <input type="text" id="node-input-name" placeholder="LOGO XOR">
+    </div>
 
-  <div class="form-row">
-    <label for="node-input-inputsCount"><i class="fa fa-sign-in"></i> Anzahl Eingänge</label>
-    <input type="number" id="node-input-inputsCount" min="2" max="8">
-  </div>
+    <div class="form-row">
+        <label for="node-input-inputsCount">
+            <i class="fa fa-sign-in"></i>
+            <span data-i18n="logo-xor.label.inputsCount"></span>
+        </label>
+        <input type="number" id="node-input-inputsCount" min="2" max="8">
+    </div>
 
-  <div class="form-row">
-    <label><i class="fa fa-bolt"></i> Nur bei Zustandsänderung senden</label>
-    <input type="checkbox" id="node-input-emitOnChange" checked>
-  </div>
+    <div class="form-row">
+        <label for="node-input-emitOnChange">
+            <i class="fa fa-bolt"></i>
+            <span data-i18n="logo-xor.label.emitOnChange"></span>
+        </label>
+        <input type="checkbox" id="node-input-emitOnChange" checked>
+    </div>
 
-  <div class="form-row">
-    <label><i class="fa fa-exchange"></i> Eingangs-Topics (msg.topic)</label>
-    <div id="topics-container"></div>
-  </div>
+    <div class="form-row">
+        <label>
+            <i class="fa fa-exchange"></i>
+            <span data-i18n="logo-xor.label.inputTopics"></span>
+        </label>
+        <div id="topics-container"></div>
+    </div>
+
+    <div class="form-tips">
+        <span data-i18n="logo-xor.tips.description"></span>
+        <br>
+        <code>msg.reset = true</code>
+    </div>
 </script>
 
 <script type="text/x-red" data-help-name="logo-xor">
-  <p>LOGO-Style XOR: ungerade Anzahl aktiver Eingänge → <b>true</b>. Adressierung per <code>msg.topic</code>.</p>
+    <p>PLC-style XOR logic gate with configurable inputs and individual input inversion.</p>
+    <p>The output is true when an odd number of effective inputs is true.</p>
+    <ul>
+        <li>Number of inputs: 2–8</li>
+        <li>Addressing: individual <code>msg.topic</code> for each input.</li>
+        <li>Input value: <code>msg.payload</code></li>
+        <li>Individual input inversion.</li>
+        <li>Reset: <code>msg.reset = true</code></li>
+    </ul>
 </script>
 
 <script type="text/javascript">
 (function() {
-  function buildUI(count, topics, negs) {
-    const c = $("#topics-container");
-    c.empty();
-    for (let i = 0; i < count; i++) {
-      const tv = (topics && topics[i]) ? topics[i] : "";
-      const ng = (negs && negs[i]) ? "checked" : "";
-      c.append(
-        `<div class="form-row" data-idx="${i}">
-          <label>E${i+1}</label>
-          <input type="text" class="topic-val" data-idx="${i}" placeholder="z.B. X${i+1}" value="${$('<div/>').text(tv).html()}">
-          <label style="margin-left:8px"><input type="checkbox" class="negate-flag" data-idx="${i}" ${ng}> Negieren</label>
-        </div>`
-      );
-    }
-  }
+    function buildUI(count, topics, negs, node) {
+        const container = $("#topics-container");
+        container.empty();
 
-  RED.nodes.registerType('logo-xor', {
-    category: 'Logo',
-    color: '#FFCC00',
-    icon: 'font-awesome/fa-cogs',
-    defaults: {
-      name: { value: "" },
-      inputsCount: { value: 2, required: true, validate: v => v >= 2 && v <= 8 },
-      emitOnChange: { value: true },
-      topicValues: { value: [] },
-      negateInputs: { value: [] }
-    },
-    inputs: 1,
-    outputs: 1,
-    label: function() { return this.name || "LOGO XOR"; },
-    oneditprepare: function() {
-      const self = this;
-      const countEl = $("#node-input-inputsCount");
-      const initCount = Math.max(2, Math.min(8, parseInt(countEl.val(), 10) || 2));
-      buildUI(initCount, self.topicValues, self.negateInputs);
-      countEl.on("change", function() {
-        const c = Math.max(2, Math.min(8, parseInt($(this).val(), 10) || 2));
-        buildUI(c, self.topicValues, self.negateInputs);
-      });
-    },
-    oneditsave: function() {
-      const count = Math.max(2, Math.min(8, parseInt($("#node-input-inputsCount").val(), 10) || 2));
-      const topics = Array(count).fill("");
-      const negs = Array(count).fill(false);
-      $(".topic-val").each(function() {
-        const idx = parseInt($(this).data("idx"), 10);
-        if (!isNaN(idx) && idx < count) topics[idx] = $(this).val();
-      });
-      $(".negate-flag").each(function() {
-        const idx = parseInt($(this).data("idx"), 10);
-        if (!isNaN(idx) && idx < count) negs[idx] = $(this).is(":checked");
-      });
-      this.topicValues = topics;
-      this.negateInputs = negs;
+        for (let i = 0; i < count; i++) {
+            const row = $("<div>", {
+                class: "form-row",
+                "data-idx": i
+            }).appendTo(container);
+
+            $("<label>", {
+                for: "topic-" + i,
+                text: "E" + (i + 1)
+            }).appendTo(row);
+
+            $("<input>", {
+                type: "text",
+                id: "topic-" + i,
+                class: "topic-val",
+                "data-idx": i,
+                placeholder: node._("logo-xor.placeholder.topic")
+            }).val(topics && topics[i] ? topics[i] : "")
+              .appendTo(row);
+
+            const label = $("<label>")
+                .css("margin-left", "8px")
+                .appendTo(row);
+
+            $("<input>", {
+                type: "checkbox",
+                class: "negate-flag",
+                "data-idx": i
+            }).prop("checked", Boolean(negs && negs[i]))
+              .appendTo(label);
+
+            $("<span>")
+                .text(" " + node._("logo-xor.label.negate"))
+                .appendTo(label);
+        }
     }
-  });
+
+    RED.nodes.registerType("logo-xor", {
+        category: "Logo",
+        color: "#FFCC00",
+        icon: "font-awesome/fa-cogs",
+
+        defaults: {
+            name: { value: "" },
+            inputsCount: {
+                value: 2,
+                required: true,
+                validate: v => v >= 2 && v <= 8
+            },
+            emitOnChange: { value: true },
+            topicValues: { value: [] },
+            negateInputs: { value: [] }
+        },
+
+        inputs: 1,
+        outputs: 1,
+
+        label: function() {
+            return this.name || "LOGO XOR";
+        },
+
+        oneditprepare: function() {
+            const self = this;
+            const countEl = $("#node-input-inputsCount");
+
+            const initCount = Math.max(
+                2, Math.min(8, parseInt(countEl.val(), 10) || 2)
+            );
+
+            buildUI(initCount, self.topicValues, self.negateInputs, self);
+
+            countEl.on("change", function() {
+                const count = Math.max(
+                    2, Math.min(8, parseInt($(this).val(), 10) || 2)
+                );
+
+                buildUI(count, self.topicValues, self.negateInputs, self);
+            });
+        },
+
+        oneditsave: function() {
+            const count = Math.max(
+                2, Math.min(8, parseInt($("#node-input-inputsCount").val(), 10) || 2)
+            );
+
+            const topics = Array(count).fill("");
+            const negs = Array(count).fill(false);
+
+            $(".topic-val").each(function() {
+                const idx = parseInt($(this).data("idx"), 10);
+                if (!isNaN(idx) && idx < count) {
+                    topics[idx] = $(this).val();
+                }
+            });
+
+            $(".negate-flag").each(function() {
+                const idx = parseInt($(this).data("idx"), 10);
+                if (!isNaN(idx) && idx < count) {
+                    negs[idx] = $(this).is(":checked");
+                }
+            });
+
+            this.topicValues = topics;
+            this.negateInputs = negs;
+        }
+    });
 })();
 </script>
