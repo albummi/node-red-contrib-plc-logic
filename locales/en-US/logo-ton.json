@@ -1,0 +1,9 @@
+{
+  "logo-ton": {
+    "text1": "Name",
+    "text2": "Input topic",
+    "text3": "On-delay (seconds)",
+    "text4": "Send only on state change",
+    "text5": "Input: msg.topic = configured topic, msg.payload = true/false."
+  }
+}

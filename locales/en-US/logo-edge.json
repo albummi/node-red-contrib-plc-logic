@@ -1,0 +1,12 @@
+{
+  "logo-edge": {
+    "text1": "Name",
+    "text2": "Input topic",
+    "text3": "Edge type",
+    "text4": "Pulse duration (ms)",
+    "text5": "Rising edge (0 → 1)",
+    "text6": "Falling edge (1 → 0)",
+    "text7": "Both edges",
+    "text8": "A detected edge produces a TRUE pulse followed automatically by FALSE."
+  }
+}

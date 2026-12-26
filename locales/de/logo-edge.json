@@ -1,0 +1,12 @@
+{
+  "logo-edge": {
+    "text1": "Name",
+    "text2": "Eingangs-Topic",
+    "text3": "Flankentyp",
+    "text4": "Impulsdauer (ms)",
+    "text5": "Positive Flanke (0 → 1)",
+    "text6": "Negative Flanke (1 → 0)",
+    "text7": "Beide Flanken",
+    "text8": "Bei erkannter Flanke wird ein TRUE-Impuls ausgegeben, danach automatisch FALSE."
+  }
+}

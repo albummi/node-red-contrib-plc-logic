@@ -1,13 +1,17 @@
 <script type="text/x-red" data-template-name="logo-clock">
-  <div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name" placeholder="LOGO Clock"></div>
-  <div class="form-row"><label for="node-input-startTopic">Start-Topic</label><input type="text" id="node-input-startTopic" placeholder="START"></div>
-  <div class="form-row"><label for="node-input-stopTopic">Stop-Topic</label><input type="text" id="node-input-stopTopic" placeholder="STOP"></div>
-  <div class="form-row"><label for="node-input-intervalMs">Gesamtperiode (ms)</label><input type="number" id="node-input-intervalMs" min="2" step="1"></div>
-  <div class="form-row"><label for="node-input-dutyCycle">Einschaltdauer (%)</label><input type="number" id="node-input-dutyCycle" min="1" max="99" step="1"></div>
-  <div class="form-row"><label for="node-input-startOnDeploy">Beim Deploy automatisch starten</label><input type="checkbox" id="node-input-startOnDeploy"></div>
-  <div class="form-tips">Start/Stop über <code>msg.topic</code> und <code>msg.payload = true</code>. Der Ausgang wechselt automatisch zwischen TRUE und FALSE.</div>
+  <div class="form-row"><label for="node-input-name"><span data-i18n="logo-clock.text1">Name</span></label><input type="text" id="node-input-name" placeholder="LOGO Clock"></div>
+  <div class="form-row"><label for="node-input-startTopic"><span data-i18n="logo-clock.text2">Start topic</span></label><input type="text" id="node-input-startTopic" placeholder="START"></div>
+  <div class="form-row"><label for="node-input-stopTopic"><span data-i18n="logo-clock.text3">Stop topic</span></label><input type="text" id="node-input-stopTopic" placeholder="STOP"></div>
+  <div class="form-row"><label for="node-input-intervalMs"><span data-i18n="logo-clock.text4">Period (ms)</span></label><input type="number" id="node-input-intervalMs" min="2" step="1"></div>
+  <div class="form-row"><label for="node-input-dutyCycle"><span data-i18n="logo-clock.text5">Duty cycle (%)</span></label><input type="number" id="node-input-dutyCycle" min="1" max="99" step="1"></div>
+  <div class="form-row"><label for="node-input-startOnDeploy"><span data-i18n="logo-clock.text6">Start automatically on deploy</span></label><input type="checkbox" id="node-input-startOnDeploy"></div>
+  <div class="form-tips"><span data-i18n="logo-clock.text7">Start/stop via msg.topic and msg.payload = true. The output alternates automatically between TRUE and FALSE.</span></div>
 </script>
-<script type="text/x-red" data-help-name="logo-clock"><p>Periodischer Taktgeber mit einstellbarer Gesamtperiode und Einschaltdauer. Start und Stop werden über getrennte Topics ausgelöst.</p></script>
+<script type="text/html" data-help-name="logo-clock">
+<p>Periodic clock with configurable period and duty cycle. Separate topics start and stop the generator when their payload is true.</p>
+
+<p>Home Assistant unknown and unavailable are inactive inputs; ordinary node behavior is retained.</p>
+</script>
 <script type="text/javascript">
 (function() {
   RED.nodes.registerType("logo-clock", {

@@ -1,0 +1,27 @@
+{
+  "logo-rs": {
+    "text1": "Name",
+    "text2": "Feld (msg.feld)",
+    "text3": "Operator",
+    "text4": "Wert-Typ",
+    "text5": "Wert",
+    "text6": "Wert",
+    "text7": "Feld (msg.feld)",
+    "text8": "Operator",
+    "text9": "Wert-Typ",
+    "text10": "Wert",
+    "text11": "Wert",
+    "text12": "Nur bei Zustandsänderung senden",
+    "text13": "Force Reset Timer (s, 0 = aus)",
+    "text14": "Reset priorisiert (bei gleichzeitigem Set/Reset)",
+    "text15": "Initialstatus (True = Set)",
+    "text16": "Boolean",
+    "text17": "Text/Zahl",
+    "text18": "Boolean",
+    "text19": "Text/Zahl",
+    "text20": "Set-Bedingung",
+    "text21": "Reset-Bedingung",
+    "text22": "z. B. 1, on, start",
+    "text23": "z. B. 0, off, stop"
+  }
+}

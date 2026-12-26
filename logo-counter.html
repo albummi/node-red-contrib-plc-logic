@@ -1,21 +1,23 @@
 <script type="text/x-red" data-template-name="logo-counter">
-  <div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name" placeholder="LOGO Counter"></div>
-  <div class="form-row"><label for="node-input-mode">Zählmodus</label>
+  <div class="form-row"><label for="node-input-name"><span data-i18n="logo-counter.text1">Name</span></label><input type="text" id="node-input-name" placeholder="LOGO Counter"></div>
+  <div class="form-row"><label for="node-input-mode"><span data-i18n="logo-counter.text2">Counter mode</span></label>
     <select id="node-input-mode">
-      <option value="ctu">CTU – Aufwärtszähler</option>
-      <option value="ctd">CTD – Abwärtszähler</option>
-      <option value="ctud">CTUD – Auf-/Abwärtszähler</option>
+      <option value="ctu" data-i18n="logo-counter.text8">CTU – Up counter</option>
+      <option value="ctd" data-i18n="logo-counter.text9">CTD – Down counter</option>
+      <option value="ctud" data-i18n="logo-counter.text10">CTUD – Up/down counter</option>
     </select>
   </div>
-  <div class="form-row"><label for="node-input-upTopic">Aufwärts-Topic</label><input type="text" id="node-input-upTopic" placeholder="CU"></div>
-  <div class="form-row"><label for="node-input-downTopic">Abwärts-Topic</label><input type="text" id="node-input-downTopic" placeholder="CD"></div>
-  <div class="form-row"><label for="node-input-resetTopic">Reset-Topic</label><input type="text" id="node-input-resetTopic" placeholder="R"></div>
-  <div class="form-row"><label for="node-input-preset">Grenzwert / Startwert</label><input type="number" id="node-input-preset" min="0" step="1"></div>
-  <div class="form-row"><label for="node-input-emitOnChange">Nur bei Zustandsänderung senden</label><input type="checkbox" id="node-input-emitOnChange" checked></div>
-  <div class="form-tips">Gezählt wird auf der positiven Flanke (FALSE → TRUE). Ausgang: <code>msg.payload</code> Boolean, aktueller Zählerstand zusätzlich in <code>msg.count</code>.</div>
+  <div class="form-row"><label for="node-input-upTopic"><span data-i18n="logo-counter.text3">Count-up topic</span></label><input type="text" id="node-input-upTopic" placeholder="CU"></div>
+  <div class="form-row"><label for="node-input-downTopic"><span data-i18n="logo-counter.text4">Count-down topic</span></label><input type="text" id="node-input-downTopic" placeholder="CD"></div>
+  <div class="form-row"><label for="node-input-resetTopic"><span data-i18n="logo-counter.text5">Reset topic</span></label><input type="text" id="node-input-resetTopic" placeholder="R"></div>
+  <div class="form-row"><label for="node-input-preset"><span data-i18n="logo-counter.text6">Preset / initial value</span></label><input type="number" id="node-input-preset" min="0" step="1"></div>
+  <div class="form-row"><label for="node-input-emitOnChange"><span data-i18n="logo-counter.text7">Send only on state change</span></label><input type="checkbox" id="node-input-emitOnChange" checked></div>
+  <div class="form-tips"><span data-i18n="logo-counter.text11">Counts on the rising edge (FALSE → TRUE). Output: Boolean msg.payload; current count in msg.count.</span></div>
 </script>
-<script type="text/x-red" data-help-name="logo-counter">
-  <p>Aufwärts-, Abwärts- oder kombinierter Zähler. Jede positive Flanke am Zähleingang zählt genau einmal. Reset setzt CTU/CTUD auf 0 und CTD auf den Startwert zurück.</p>
+<script type="text/html" data-help-name="logo-counter">
+<p>Up, down or up/down counter. Each rising edge on a count input changes the count once. Reset sets CTU/CTUD to zero and CTD to its preset. The output contains Boolean msg.payload and the current msg.count.</p>
+<p>Address inputs with <code>msg.topic</code>; send the signal in <code>msg.payload</code>.</p>
+<p>Home Assistant unknown and unavailable are inactive inputs; ordinary node behavior is retained.</p>
 </script>
 <script type="text/javascript">
 (function() {

@@ -1,0 +1,15 @@
+{
+  "logo-counter": {
+    "text1": "Name",
+    "text2": "Counter mode",
+    "text3": "Count-up topic",
+    "text4": "Count-down topic",
+    "text5": "Reset topic",
+    "text6": "Preset / initial value",
+    "text7": "Send only on state change",
+    "text8": "CTU – Up counter",
+    "text9": "CTD – Down counter",
+    "text10": "CTUD – Up/down counter",
+    "text11": "Counts on the rising edge (FALSE → TRUE). Output: Boolean msg.payload; current count in msg.count."
+  }
+}

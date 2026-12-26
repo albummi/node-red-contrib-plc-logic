@@ -1,0 +1,9 @@
+{
+  "logo-tp": {
+    "text1": "Name",
+    "text2": "Eingangs-Topic",
+    "text3": "Impulsdauer (Sekunden)",
+    "text4": "Nur bei Zustandsänderung senden",
+    "text5": "Eingang: msg.topic = konfiguriertes Topic, msg.payload = true/false."
+  }
+}

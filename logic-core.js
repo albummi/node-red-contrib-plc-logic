@@ -21,6 +21,7 @@ module.exports = function makeLogoLogicNode(RED, { typeName, displayName, comput
 
     // Aktuelle Zustände der Eingänge (false als Default)
     let states = Array(inputsCount).fill(false);
+    let valid = Array(inputsCount).fill(false);
     let lastOutput;
 
     function toBool(v) {
@@ -35,7 +36,7 @@ module.exports = function makeLogoLogicNode(RED, { typeName, displayName, comput
     }
 
     function evaluate() {
-      const evalInputs = states.map((v, i) => (negateInputs[i] ? !v : v));
+      const evalInputs = states.map((v, i) => (valid[i] && (negateInputs[i] ? !v : v)));
       return computeResult(evalInputs);
     }
 
@@ -66,6 +67,7 @@ module.exports = function makeLogoLogicNode(RED, { typeName, displayName, comput
         // globaler Reset
         if (msg && msg.reset === true) {
           states = Array(inputsCount).fill(false);
+          valid = Array(inputsCount).fill(false);
           emit(false);
           if (done) done();
           return;
@@ -77,7 +79,8 @@ module.exports = function makeLogoLogicNode(RED, { typeName, displayName, comput
           const idx = topicValues.findIndex(tv => String(tv) === t);
           if (idx >= 0 && idx < inputsCount) {
             // Diesen Eingang auf Wert von payload setzen
-            states[idx] = toBool(msg.payload);
+            valid[idx] = msg.payload != null && !(typeof msg.payload === "string" && ["unknown", "unavailable"].includes(msg.payload.trim().toLowerCase()));
+            states[idx] = valid[idx] && toBool(msg.payload);
           }
           // (andere, nicht gemappte msg.topic werden ignoriert)
         }

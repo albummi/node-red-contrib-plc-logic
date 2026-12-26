@@ -1,0 +1,15 @@
+{
+  "logo-counter": {
+    "text1": "Name",
+    "text2": "Zählmodus",
+    "text3": "Aufwärts-Topic",
+    "text4": "Abwärts-Topic",
+    "text5": "Reset-Topic",
+    "text6": "Grenzwert / Startwert",
+    "text7": "Nur bei Zustandsänderung senden",
+    "text8": "CTU – Aufwärtszähler",
+    "text9": "CTD – Abwärtszähler",
+    "text10": "CTUD – Auf-/Abwärtszähler",
+    "text11": "Gezählt wird auf der positiven Flanke (FALSE → TRUE). Ausgang: msg.payload Boolean, aktueller Zählerstand zusätzlich in msg.count."
+  }
+}
