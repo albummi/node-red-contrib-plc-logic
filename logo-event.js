@@ -26,8 +26,13 @@ module.exports = function(RED) {
     const onlyStateChange = config.outputOnlyOnStateChange;
     const exposeAs = config.exposeAsEntityConfig;
 
-    let timer = null;
-    let lastState = null;
+    const timers = new Map();
+    let closed = false;
+
+    function cancel(id) {
+      clearTimeout(timers.get(id));
+      timers.delete(id);
+    }
 
     function matchId(id) {
       if (!filter) return true;
@@ -70,24 +75,29 @@ module.exports = function(RED) {
 
     function onChange(evt) {
       const id = evt.entity_id;
-      if (!matchId(id)) return;
+      if (closed || !matchId(id)) return;
 
       const oldS = evt.old_state?evt.old_state.state:null;
       const newS = evt.new_state?evt.new_state.state:null;
+      const invalid = newS == null || (typeof newS === 'string' && ['unknown', 'unavailable'].includes(newS.trim().toLowerCase()));
+      if (invalid) {
+        cancel(id);
+        if (ignore(oldS, typeof newS === 'string' ? newS.trim().toLowerCase() : newS)) return;
+        if (!onlyStateChange || oldS !== newS) send(false, id, evt);
+        return;
+      }
 
       if (onlyStateChange && oldS===newS) return;
       if (ignore(oldS,newS)) return;
 
       const ok = evalCond(newS);
 
-      clearTimeout(timer);
+      cancel(id);
       if (forCount>0 && ok) {
-        timer = setTimeout(()=>send(ok,id,evt), forUnits==='minutes'?forCount*60000:(forUnits==='hours'?forCount*3600000:forCount*1000));
+        timers.set(id, setTimeout(() => { timers.delete(id); if (!closed) send(ok,id,evt); }, forUnits==='minutes'?forCount*60000:(forUnits==='hours'?forCount*3600000:forCount*1000)));
       } else {
         send(ok,id,evt);
       }
-
-      lastState=newS;
     }
 
     function send(state,id,evt) {
@@ -108,7 +118,8 @@ module.exports = function(RED) {
 
     node.on('close', ()=>{
       api.removeListener('ha_events:state_changed', onChange);
-      clearTimeout(timer);
+      closed = true;
+      for (const id of timers.keys()) cancel(id);
     });
   }
 
