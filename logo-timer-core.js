@@ -20,6 +20,7 @@ module.exports = function createTimerNode(RED, type, label) {
             if (typeof value === "number") return value !== 0;
             if (typeof value === "string") {
                 const v = value.trim().toLowerCase();
+                if (["unknown", "unavailable"].includes(v)) return false;
                 if (["true", "1", "on", "yes", "an", "open"].includes(v)) return true;
                 if (["false", "0", "off", "no", "aus", "closed"].includes(v)) return false;
             }
