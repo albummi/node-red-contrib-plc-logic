@@ -1,98 +1,93 @@
 <script type="text/x-red" data-template-name="logo-rs">
   <div class="form-row">
-    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="logo-rs.text1">Name</span></label>
     <input type="text" id="node-input-name" placeholder="LOGO RS">
   </div>
 
-  <div class="form-row"><b>Set-Bedingung</b></div>
+  <div class="form-row"><b data-i18n="logo-rs.text20">Set condition</b></div>
   <div class="form-row">
-    <label for="node-input-setField">Feld (msg.<i>feld</i>)</label>
+    <label for="node-input-setField"><span data-i18n="logo-rs.text2">Field (msg.field)</span></label>
     <input type="text" id="node-input-setField" placeholder="payload">
   </div>
   <div class="form-row">
-    <label for="node-input-setOperator">Operator</label>
+    <label for="node-input-setOperator"><span data-i18n="logo-rs.text3">Operator</span></label>
     <select id="node-input-setOperator">
       <option value="=">=</option>
       <option value="!=">!=</option>
     </select>
   </div>
   <div class="form-row">
-    <label for="node-input-setValueType">Wert-Typ</label>
+    <label for="node-input-setValueType"><span data-i18n="logo-rs.text4">Value type</span></label>
     <select id="node-input-setValueType">
-      <option value="bool">Boolean</option>
-      <option value="text">Text/Zahl</option>
+      <option value="bool" data-i18n="logo-rs.text16">Boolean</option>
+      <option value="text" data-i18n="logo-rs.text17">Text/number</option>
     </select>
   </div>
   <div class="form-row" id="row-set-bool">
-    <label for="node-input-setValueBool">Wert</label>
+    <label for="node-input-setValueBool"><span data-i18n="logo-rs.text5">Value</span></label>
     <select id="node-input-setValueBool">
       <option value="true">true</option>
       <option value="false">false</option>
     </select>
   </div>
   <div class="form-row" id="row-set-text" style="display:none">
-    <label for="node-input-setValueText">Wert</label>
-    <input type="text" id="node-input-setValueText" placeholder="z. B. 1, on, start">
+    <label for="node-input-setValueText"><span data-i18n="logo-rs.text6">Value</span></label>
+    <input type="text" id="node-input-setValueText" placeholder="e.g. 1, on, start" data-i18n="[placeholder]logo-rs.text22">
   </div>
 
-  <div class="form-row" style="margin-top:8px"><b>Reset-Bedingung</b></div>
+  <div class="form-row" style="margin-top:8px"><b data-i18n="logo-rs.text21">Reset condition</b></div>
   <div class="form-row">
-    <label for="node-input-resetField">Feld (msg.<i>feld</i>)</label>
+    <label for="node-input-resetField"><span data-i18n="logo-rs.text7">Field (msg.field)</span></label>
     <input type="text" id="node-input-resetField" placeholder="payload">
   </div>
   <div class="form-row">
-    <label for="node-input-resetOperator">Operator</label>
+    <label for="node-input-resetOperator"><span data-i18n="logo-rs.text8">Operator</span></label>
     <select id="node-input-resetOperator">
       <option value="=">=</option>
       <option value="!=">!=</option>
     </select>
   </div>
   <div class="form-row">
-    <label for="node-input-resetValueType">Wert-Typ</label>
+    <label for="node-input-resetValueType"><span data-i18n="logo-rs.text9">Value type</span></label>
     <select id="node-input-resetValueType">
-      <option value="bool">Boolean</option>
-      <option value="text">Text/Zahl</option>
+      <option value="bool" data-i18n="logo-rs.text18">Boolean</option>
+      <option value="text" data-i18n="logo-rs.text19">Text/number</option>
     </select>
   </div>
   <div class="form-row" id="row-reset-bool">
-    <label for="node-input-resetValueBool">Wert</label>
+    <label for="node-input-resetValueBool"><span data-i18n="logo-rs.text10">Value</span></label>
     <select id="node-input-resetValueBool">
       <option value="true">true</option>
       <option value="false">false</option>
     </select>
   </div>
   <div class="form-row" id="row-reset-text" style="display:none">
-    <label for="node-input-resetValueText">Wert</label>
-    <input type="text" id="node-input-resetValueText" placeholder="z. B. 0, off, stop">
+    <label for="node-input-resetValueText"><span data-i18n="logo-rs.text11">Value</span></label>
+    <input type="text" id="node-input-resetValueText" placeholder="e.g. 0, off, stop" data-i18n="[placeholder]logo-rs.text23">
   </div>
 
   <div class="form-row" style="margin-top:8px">
-    <label><i class="fa fa-bolt"></i> Nur bei Zustandsänderung senden</label>
+    <label><i class="fa fa-bolt"></i> <span data-i18n="logo-rs.text12">Send only on state change</span></label>
     <input type="checkbox" id="node-input-emitOnChange" checked>
   </div>
   <div class="form-row">
-    <label for="node-input-forceResetTime"><i class="fa fa-clock-o"></i> Force Reset Timer (s, 0 = aus)</label>
+    <label for="node-input-forceResetTime"><i class="fa fa-clock-o"></i> <span data-i18n="logo-rs.text13">Force reset timer (s, 0 = off)</span></label>
     <input type="number" id="node-input-forceResetTime" min="0" value="0">
   </div>
   <div class="form-row">
-    <label><i class="fa fa-exchange"></i> Reset priorisiert (bei gleichzeitigem Set/Reset)</label>
+    <label><i class="fa fa-exchange"></i> <span data-i18n="logo-rs.text14">Reset priority (simultaneous Set/Reset)</span></label>
     <input type="checkbox" id="node-input-resetPriority">
   </div>
   <div class="form-row">
-    <label><i class="fa fa-power-off"></i> Initialstatus (True = Set)</label>
+    <label><i class="fa fa-power-off"></i> <span data-i18n="logo-rs.text15">Initial state (true = set)</span></label>
     <input type="checkbox" id="node-input-initState">
   </div>
 </script>
 
-<script type="text/x-red" data-help-name="logo-rs">
-  <p>RS-Flipflop im LOGO-Stil mit frei konfigurierbaren Bedingungen:</p>
-  <ul>
-    <li><b>Set</b>: prüft <code>msg.&lt;Feld&gt;</code> mit <code>=</code> oder <code>!=</code> gegen Boolean bzw. Text/Zahl.</li>
-    <li><b>Reset</b>: analog zu Set.</li>
-    <li><b>Force Reset Timer</b>: setzt nach X Sekunden automatisch wieder auf <code>false</code> (0 = aus).</li>
-    <li><b>Reset priorisiert</b>: Falls Set & Reset gleichzeitig wahr sind, entscheidet diese Option.</li>
-    <li><b>Initialstatus</b>: Ausgangszustand nach Deploy/Neustart.</li>
-  </ul>
+<script type="text/html" data-help-name="logo-rs">
+<p>RS flip-flop with configurable Set and Reset conditions. Each condition compares a message field to a Boolean, text or numeric value using = or !=. The initial state is configurable. Reset priority determines the result when both conditions are true. The force-reset timer resets the output after the configured seconds (0 disables it). Invalid or missing fields never trigger either condition.</p>
+
+<p>Home Assistant unknown and unavailable are inactive inputs; ordinary node behavior is retained.</p>
 </script>
 
 <script type="text/javascript">

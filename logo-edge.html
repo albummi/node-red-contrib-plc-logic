@@ -1,17 +1,21 @@
 <script type="text/x-red" data-template-name="logo-edge">
-  <div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name" placeholder="LOGO Edge"></div>
-  <div class="form-row"><label for="node-input-inputTopic">Eingangs-Topic</label><input type="text" id="node-input-inputTopic" placeholder="IN"></div>
-  <div class="form-row"><label for="node-input-mode">Flankentyp</label>
+  <div class="form-row"><label for="node-input-name"><span data-i18n="logo-edge.text1">Name</span></label><input type="text" id="node-input-name" placeholder="LOGO Edge"></div>
+  <div class="form-row"><label for="node-input-inputTopic"><span data-i18n="logo-edge.text2">Input topic</span></label><input type="text" id="node-input-inputTopic" placeholder="IN"></div>
+  <div class="form-row"><label for="node-input-mode"><span data-i18n="logo-edge.text3">Edge type</span></label>
     <select id="node-input-mode">
-      <option value="rising">Positive Flanke (0 → 1)</option>
-      <option value="falling">Negative Flanke (1 → 0)</option>
-      <option value="both">Beide Flanken</option>
+      <option value="rising" data-i18n="logo-edge.text5">Rising edge (0 → 1)</option>
+      <option value="falling" data-i18n="logo-edge.text6">Falling edge (1 → 0)</option>
+      <option value="both" data-i18n="logo-edge.text7">Both edges</option>
     </select>
   </div>
-  <div class="form-row"><label for="node-input-pulseMs">Impulsdauer (ms)</label><input type="number" id="node-input-pulseMs" min="1" step="1"></div>
-  <div class="form-tips">Bei erkannter Flanke wird ein TRUE-Impuls ausgegeben, danach automatisch FALSE.</div>
+  <div class="form-row"><label for="node-input-pulseMs"><span data-i18n="logo-edge.text4">Pulse duration (ms)</span></label><input type="number" id="node-input-pulseMs" min="1" step="1"></div>
+  <div class="form-tips"><span data-i18n="logo-edge.text8">A detected edge produces a TRUE pulse followed automatically by FALSE.</span></div>
 </script>
-<script type="text/x-red" data-help-name="logo-edge"><p>Erkennt positive, negative oder beide Flanken eines Boolean-Eingangs.</p></script>
+<script type="text/html" data-help-name="logo-edge">
+<p>Detects rising, falling or both edges of a Boolean input. A detected edge produces a true pulse for the configured duration.</p>
+<p>Address inputs with <code>msg.topic</code>; send the signal in <code>msg.payload</code>.</p>
+<p>Home Assistant unknown and unavailable are inactive inputs; ordinary node behavior is retained.</p>
+</script>
 <script type="text/javascript">
 (function() {
   RED.nodes.registerType("logo-edge", {

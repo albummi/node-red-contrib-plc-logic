@@ -1,0 +1,10 @@
+{
+  "logo-tonr": {
+    "text1": "Name",
+    "text2": "Input topic",
+    "text3": "Reset topic",
+    "text4": "On-time (seconds)",
+    "text5": "Send only on state change",
+    "text6": "Input: msg.topic = configured topic, msg.payload = true/false."
+  }
+}

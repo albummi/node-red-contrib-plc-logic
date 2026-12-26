@@ -1,0 +1,10 @@
+{
+  "logo-tonr": {
+    "text1": "Name",
+    "text2": "Eingangs-Topic",
+    "text3": "Reset-Topic",
+    "text4": "Einschaltzeit (Sekunden)",
+    "text5": "Nur bei Zustandsänderung senden",
+    "text6": "Eingang: msg.topic = konfiguriertes Topic, msg.payload = true/false."
+  }
+}

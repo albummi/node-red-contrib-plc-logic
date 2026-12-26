@@ -1,0 +1,11 @@
+<script type="text/html" data-help-name="logo-rs">
+  <p>RS-Flipflop im LOGO-Stil mit frei konfigurierbaren Bedingungen:</p>
+  <ul>
+    <li><b>Set</b>: prüft <code>msg.&lt;Feld&gt;</code> mit <code>=</code> oder <code>!=</code> gegen Boolean bzw. Text/Zahl.</li>
+    <li><b>Reset</b>: analog zu Set.</li>
+    <li><b>Force Reset Timer</b>: setzt nach X Sekunden automatisch wieder auf <code>false</code> (0 = aus).</li>
+    <li><b>Reset priorisiert</b>: Falls Set & Reset gleichzeitig wahr sind, entscheidet diese Option.</li>
+    <li><b>Initialstatus</b>: Ausgangszustand nach Deploy/Neustart.</li>
+  </ul>
+<p>Home-Assistant-Zustände unknown und unavailable gelten als inaktive Eingänge; die normale Bausteinfunktion bleibt erhalten.</p>
+</script>

@@ -1,34 +1,30 @@
 <script type="text/x-red" data-template-name="logo-tonr">
   <div class="form-row">
-    <label for="node-input-name">Name</label>
+    <label for="node-input-name"><span data-i18n="logo-tonr.text1">Name</span></label>
     <input type="text" id="node-input-name" placeholder="LOGO TONR">
   </div>
   <div class="form-row">
-    <label for="node-input-inputTopic">Eingangs-Topic</label>
+    <label for="node-input-inputTopic"><span data-i18n="logo-tonr.text2">Input topic</span></label>
     <input type="text" id="node-input-inputTopic" placeholder="IN">
   </div>
   <div class="form-row">
-    <label for="node-input-resetTopic">Reset-Topic</label>
+    <label for="node-input-resetTopic"><span data-i18n="logo-tonr.text3">Reset topic</span></label>
     <input type="text" id="node-input-resetTopic" placeholder="RESET">
   </div>
   <div class="form-row">
-    <label for="node-input-duration">Einschaltzeit (Sekunden)</label>
+    <label for="node-input-duration"><span data-i18n="logo-tonr.text4">On-time (seconds)</span></label>
     <input type="number" id="node-input-duration" min="0.001" step="0.001">
   </div>
   <div class="form-row">
-    <label for="node-input-emitOnChange">Nur bei Zustandsänderung senden</label>
+    <label for="node-input-emitOnChange"><span data-i18n="logo-tonr.text5">Send only on state change</span></label>
     <input type="checkbox" id="node-input-emitOnChange" checked>
   </div>
-  <div class="form-tips">
-    Eingang: <code>msg.topic</code> = konfiguriertes Topic, <code>msg.payload</code> = true/false.
-  </div>
+  <div class="form-tips"><span data-i18n="logo-tonr.text6">Input: msg.topic = configured topic, msg.payload = true/false.</span></div>
 </script>
-<script type="text/x-red" data-help-name="logo-tonr">
-  <p>Speichernde Einschaltverzögerung (TONR). Laufzeit wird bei IN=FALSE angehalten und bei erneutem IN=TRUE fortgesetzt. RESET=TRUE löscht die gespeicherte Zeit.</p>
-  <ul>
-    <li>Eingang: <code>msg.topic</code> und Boolean in <code>msg.payload</code>.</li>
-    <li>Ausgang: <code>msg.payload</code> = true/false.</li><li>Reset: konfiguriertes Reset-Topic mit <code>msg.payload = true</code>.</li>
-  </ul>
+<script type="text/html" data-help-name="logo-tonr">
+<p>Retentive on-delay (TONR). Elapsed active time is retained while the input is false and continues when true again. A true message on the reset topic clears elapsed time and the output.</p>
+<p>Address inputs with <code>msg.topic</code>; send the signal in <code>msg.payload</code>.</p>
+<p>Home Assistant unknown and unavailable are inactive inputs; ordinary node behavior is retained.</p>
 </script>
 <script type="text/javascript">
 (function() {

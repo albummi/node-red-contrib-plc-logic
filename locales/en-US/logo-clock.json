@@ -1,0 +1,11 @@
+{
+  "logo-clock": {
+    "text1": "Name",
+    "text2": "Start topic",
+    "text3": "Stop topic",
+    "text4": "Period (ms)",
+    "text5": "Duty cycle (%)",
+    "text6": "Start automatically on deploy",
+    "text7": "Start/stop via msg.topic and msg.payload = true. The output alternates automatically between TRUE and FALSE."
+  }
+}
