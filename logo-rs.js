@@ -24,6 +24,7 @@ module.exports = function(RED) {
   }
 
   function compareValues(actual, op, expected) {
+    if (actual == null || (typeof actual === "string" && ["unknown", "unavailable"].includes(actual.trim().toLowerCase()))) return false;
     if (op === "=")  return actual === expected;
     if (op === "!=") return actual !== expected;
     return false;
